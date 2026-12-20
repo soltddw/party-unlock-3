@@ -35,7 +35,7 @@
       justify-content: center;
       overflow-x: hidden;
       position: relative;
-      padding: 20px 14px 90px;
+      padding: 20px 14px 45px;
     }
 
     .bg-grid {
@@ -556,64 +556,6 @@
       color: #ffccd7;
     }
 
-    .music-pill {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 99;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(15, 15, 20, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--red);
-      box-shadow: 0 6px 25px rgba(255, 0, 60, 0.4);
-      padding: 9px 16px;
-      border-radius: 50px;
-      cursor: pointer;
-      color: #ffffff;
-      font-family: inherit;
-      max-width: 92vw;
-    }
-
-    .music-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 10px var(--red);
-      flex-shrink: 0;
-    }
-
-    .music-pill.playing .music-dot {
-      background: #22ff88;
-      box-shadow: 0 0 10px #22ff88;
-      animation: blink 1s infinite alternate;
-    }
-
-    @keyframes blink {
-      from { opacity: 0.5; }
-      to { opacity: 1; }
-    }
-
-    .music-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .music-action {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #ff5c82;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
     footer {
       text-align: center;
       font-size: 0.8rem;
@@ -624,8 +566,8 @@
 </head>
 <body>
 
-  <!-- AUDIO DE FONDO: debe llamarse hey-mister.mp3 en la misma carpeta de GitHub -->
-  <audio id="bg-music" loop preload="auto">
+  <!-- AUDIO OCULTO DE FONDO (Sin controles visibles) -->
+  <audio id="bg-music" autoplay loop preload="auto" playsinline style="display: none;">
     <source src="hey-mister.mp3" type="audio/mpeg">
   </audio>
 
@@ -738,7 +680,7 @@
           id="song-name" 
           name="Cancion"
           class="song-input" 
-          placeholder="Ej: Jowell y Randy - Hey Mister..."
+          placeholder="Ej: Artista - Nombre del tema..."
           required>
         <button type="submit" id="btn-send-song" class="btn-outline">
           🎶 Enviar sugerencia anónima
@@ -770,12 +712,6 @@
 
   </main>
 
-  <button id="music-toggle" class="music-pill" onclick="toggleMusic()">
-    <span class="music-dot"></span>
-    <span class="music-title">🎵 Hey Mister - Jowell & Randy, Falo</span>
-    <span class="music-action" id="music-action-text">▶ Sonar</span>
-  </button>
-
   <script>
     // 1. CONTADOR REGRESIVO AL 26/12/2026 22:30 HS
     const fechaFiesta = new Date("2026-12-26T22:30:00-03:00").getTime();
@@ -804,60 +740,37 @@
     actualizarContador();
     setInterval(actualizarContador, 1000);
 
-    // 2. MÚSICA DE FONDO ("HEY MISTER")
+    // 2. MÚSICA INVISIBLE DE FONDO
     const audio = document.getElementById("bg-music");
-    const musicBtn = document.getElementById("music-toggle");
-    const musicAction = document.getElementById("music-action-text");
+    const SEGUNDO_INICIO = 0; // Cambia este 0 si quieres que arranque desde otro segundo del MP3
     let audioIniciado = false;
 
-    // Si subes el MP3 completo sin recortar, cambia este 0 por el segundo donde empieza la parte viral (ej: 45)
-    const SEGUNDO_INICIO = 0;
-
-    function actualizarEstadoMusica(reproduciendo) {
-      if (reproduciendo) {
-        musicBtn.classList.add("playing");
-        musicAction.textContent = "⏸ Pausar";
-      } else {
-        musicBtn.classList.remove("playing");
-        musicAction.textContent = "▶ Sonar";
-      }
-    }
-
-    function iniciarMusicaEnPrimerToque(e) {
-      if (e.target.closest("#music-toggle")) return;
+    function intentarReproducir() {
       if (audioIniciado) return;
 
-      if (SEGUNDO_INICIO > 0 && audio.currentTime < SEGUNDO_INICIO) {
+      if (SEGUNDO_INICIO > 0 && audio.readyState >= 1 && audio.currentTime < SEGUNDO_INICIO) {
         audio.currentTime = SEGUNDO_INICIO;
       }
+
       audio.volume = 0.75;
-      audio.play().then(() => {
-        audioIniciado = true;
-        actualizarEstadoMusica(true);
-        document.removeEventListener("click", iniciarMusicaEnPrimerToque);
-        document.removeEventListener("touchstart", iniciarMusicaEnPrimerToque);
-      }).catch(() => {});
-    }
+      const promesa = audio.play();
 
-    document.addEventListener("click", iniciarMusicaEnPrimerToque);
-    document.addEventListener("touchstart", iniciarMusicaEnPrimerToque);
-
-    function toggleMusic() {
-      audioIniciado = true;
-      document.removeEventListener("click", iniciarMusicaEnPrimerToque);
-      document.removeEventListener("touchstart", iniciarMusicaEnPrimerToque);
-
-      if (audio.paused) {
-        if (SEGUNDO_INICIO > 0 && audio.currentTime < SEGUNDO_INICIO) {
-          audio.currentTime = SEGUNDO_INICIO;
-        }
-        audio.volume = 0.75;
-        audio.play().then(() => actualizarEstadoMusica(true));
-      } else {
-        audio.pause();
-        actualizarEstadoMusica(false);
+      if (promesa !== undefined) {
+        promesa.then(() => {
+          audioIniciado = true;
+          document.removeEventListener("click", intentarReproducir);
+          document.removeEventListener("touchend", intentarReproducir);
+          document.removeEventListener("keydown", intentarReproducir);
+        }).catch(() => {});
       }
     }
+
+    // Intenta sonar automáticamente al abrir y, si el celular lo bloquea, arranca al primer toque en cualquier parte
+    window.addEventListener("DOMContentLoaded", intentarReproducir);
+    window.addEventListener("load", intentarReproducir);
+    document.addEventListener("click", intentarReproducir);
+    document.addEventListener("touchend", intentarReproducir);
+    document.addEventListener("keydown", intentarReproducir);
 
     // 3. SUGERENCIAS ANÓNIMAS DIRECTO A TU CORREO
     const TU_CORREO = "manuugonza111@gmail.com";
