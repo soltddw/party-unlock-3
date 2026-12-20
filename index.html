@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PARTY UNLOCK 3.0 | 26/12/26</title>
   <meta name="theme-color" content="#ff003c">
-  <!-- Fuentes modernas -->
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #050507;
-      --surface: rgba(18, 18, 24, 0.78);
+      --surface: rgba(18, 18, 24, 0.8);
       --red: #ff003c;
       --red-glow: rgba(255, 0, 60, 0.55);
       --red-soft: rgba(255, 0, 60, 0.14);
@@ -36,10 +35,9 @@
       justify-content: center;
       overflow-x: hidden;
       position: relative;
-      padding: 20px 14px 45px;
+      padding: 20px 14px 90px;
     }
 
-    /* FONDO ANIMADO DE FIESTA (LUCES + GRILLA) */
     .bg-grid {
       position: fixed;
       inset: 0;
@@ -92,7 +90,6 @@
       z-index: 1;
     }
 
-    /* HERO / TÍTULO */
     .hero {
       text-align: center;
       padding: 16px 8px 6px;
@@ -155,7 +152,6 @@
       to { background-position: 200% center; }
     }
 
-    /* FECHA Y HORA DESTACADA */
     .datetime-bar {
       display: flex;
       justify-content: center;
@@ -172,19 +168,12 @@
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
     }
 
-    .datetime-bar span {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .divider {
       width: 1px;
       height: 18px;
       background: rgba(255, 255, 255, 0.2);
     }
 
-    /* CONTADOR REGRESIVO */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -217,7 +206,6 @@
       display: block;
     }
 
-    /* TARJETAS GLASSMORPHISM */
     .card {
       background: var(--surface);
       backdrop-filter: blur(16px);
@@ -243,25 +231,57 @@
       gap: 6px;
     }
 
-    /* DJ + ECUALIZADOR ANIMADO */
-    .dj-card {
+    .lineup-card {
+      background: linear-gradient(135deg, rgba(45, 5, 15, 0.85), rgba(15, 15, 20, 0.92));
+    }
+
+    .dj-main-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(135deg, rgba(45, 5, 15, 0.85), rgba(15, 15, 20, 0.9));
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dj-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ff6b8b;
+      margin-bottom: 2px;
     }
 
     .dj-name {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       letter-spacing: 1.5px;
       line-height: 1;
-      margin-bottom: 4px;
     }
 
-    .dj-sub {
-      font-size: 0.85rem;
+    .warmup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+    }
+
+    .warmup-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.65rem;
+      letter-spacing: 1.2px;
+      line-height: 1;
+      color: #f2f2f7;
+    }
+
+    .warmup-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
       color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 20px;
     }
 
     .equalizer {
@@ -291,7 +311,6 @@
       100% { transform: scaleY(1); }
     }
 
-    /* ENTRADAS Y PRECIOS */
     .prices-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -362,7 +381,6 @@
       margin-bottom: 16px;
     }
 
-    /* BOTÓN PRINCIPAL CON BRILLO */
     .btn-cta {
       position: relative;
       display: flex;
@@ -376,7 +394,6 @@
       text-decoration: none;
       font-weight: 800;
       font-size: 1.05rem;
-      letter-spacing: 0.4px;
       border-radius: 14px;
       box-shadow: 0 0 28px rgba(255, 0, 60, 0.55);
       overflow: hidden;
@@ -404,7 +421,17 @@
       45%, 100% { left: 160%; }
     }
 
-    /* SUGERIR CANCIONES */
+    .anon-badge {
+      font-size: 0.7rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 9px;
+      border-radius: 20px;
+      color: #d4d4e0;
+      margin-left: auto;
+      text-transform: none;
+      letter-spacing: 0.3px;
+    }
+
     .song-input {
       width: 100%;
       padding: 14px 15px;
@@ -448,7 +475,35 @@
       transform: scale(0.98);
     }
 
-    /* RADAR DE UBICACIÓN GOOGLE MAPS */
+    .btn-outline:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .status-ok {
+      display: block;
+      background: rgba(20, 180, 90, 0.15);
+      border: 1px solid rgba(20, 200, 100, 0.4);
+      color: #6effa8;
+    }
+
+    .status-err {
+      display: block;
+      background: rgba(255, 40, 60, 0.15);
+      border: 1px solid rgba(255, 40, 60, 0.4);
+      color: #ff8593;
+    }
+
     .radar-map {
       display: flex;
       flex-direction: column;
@@ -501,6 +556,64 @@
       color: #ffccd7;
     }
 
+    .music-pill {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 15, 20, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--red);
+      box-shadow: 0 6px 25px rgba(255, 0, 60, 0.4);
+      padding: 9px 16px;
+      border-radius: 50px;
+      cursor: pointer;
+      color: #ffffff;
+      font-family: inherit;
+      max-width: 92vw;
+    }
+
+    .music-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+      flex-shrink: 0;
+    }
+
+    .music-pill.playing .music-dot {
+      background: #22ff88;
+      box-shadow: 0 0 10px #22ff88;
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+
+    .music-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-action {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #ff5c82;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
     footer {
       text-align: center;
       font-size: 0.8rem;
@@ -511,13 +624,17 @@
 </head>
 <body>
 
+  <!-- AUDIO DE FONDO: debe llamarse hey-mister.mp3 en la misma carpeta de GitHub -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="hey-mister.mp3" type="audio/mpeg">
+  </audio>
+
   <div class="bg-grid"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
   <main class="container">
 
-    <!-- ENCABEZADO -->
     <header class="hero">
       <div class="pill-row">
         <span class="pill pill-red">🔥 FIESTA OFICIAL</span>
@@ -533,7 +650,6 @@
         <span>⏰ 22:30 HS</span>
       </div>
 
-      <!-- CONTADOR EN VIVO -->
       <div class="countdown-grid" id="countdown">
         <div class="count-box">
           <div class="count-num" id="days">00</div>
@@ -554,23 +670,32 @@
       </div>
     </header>
 
-    <!-- DJ PRINCIPAL -->
-    <section class="card dj-card">
-      <div>
-        <div class="card-label">🎧 LINE UP PRINCIPAL</div>
-        <div class="dj-name">JUNIOR GARCIA</div>
-        <div class="dj-sub">Encendiendo la pista toda la noche</div>
+    <section class="card lineup-card">
+      <div class="card-label">🎧 LINE UP OFICIAL</div>
+
+      <div class="dj-main-row">
+        <div>
+          <div class="dj-role">DJ Principal</div>
+          <div class="dj-name">JUNIOR GARCIA</div>
+        </div>
+        <div class="equalizer" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
       </div>
-      <div class="equalizer" aria-hidden="true">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
+
+      <div class="warmup-row">
+        <div>
+          <div class="dj-role">Warm Up</div>
+          <div class="warmup-name">ALEX DJ</div>
+        </div>
+        <span class="warmup-tag">🔥 Opening Set</span>
       </div>
     </section>
 
-    <!-- ENTRADAS Y BOTÓN WHATSAPP -->
     <section class="card">
       <div class="card-label">🎟️ ASEGURA TU LUGAR</div>
 
@@ -590,7 +715,6 @@
         🎟️ Evento abierto: <strong>Sin restricción de edad</strong>
       </div>
 
-      <!-- ENLACE DIRECTO A TU WHATSAPP -->
       <a 
         href="https://wa.me/595992566864?text=Hola%2C%20quiero%20comprar%20una%20entrada%20para%20el%20PARTY%20UNLOCK" 
         target="_blank" 
@@ -599,23 +723,31 @@
       </a>
     </section>
 
-    <!-- SUGERIR CANCIONES -->
     <section class="card">
-      <div class="card-label">🎵 SUGERÍ TU CANCIÓN</div>
+      <div class="card-label">
+        🎵 BUZÓN MUSICAL
+        <span class="anon-badge">🕵️ 100% Anónimo</span>
+      </div>
       <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
-        ¿Qué tema tiene que sonar sí o sí? Escríbelo y mándalo directo por WhatsApp:
+        ¿Qué tema tiene que sonar sí o sí? Sugiérelo aquí de forma anónima sin mostrar tu número:
       </p>
-      <input 
-        type="text" 
-        id="song-name" 
-        class="song-input" 
-        placeholder="Ej: Artista - Nombre del tema...">
-      <button onclick="sugerirCancion()" class="btn-outline">
-        🎶 Enviar sugerencia de canción
-      </button>
+
+      <form id="anon-song-form">
+        <input 
+          type="text" 
+          id="song-name" 
+          name="Cancion"
+          class="song-input" 
+          placeholder="Ej: Jowell y Randy - Hey Mister..."
+          required>
+        <button type="submit" id="btn-send-song" class="btn-outline">
+          🎶 Enviar sugerencia anónima
+        </button>
+      </form>
+
+      <div id="song-status" class="status-msg"></div>
     </section>
 
-    <!-- UBICACIÓN CON TU LINK DE GOOGLE MAPS -->
     <section class="card">
       <div class="card-label">📍 ¿DÓNDE ES LA FIESTA?</div>
       
@@ -638,8 +770,14 @@
 
   </main>
 
+  <button id="music-toggle" class="music-pill" onclick="toggleMusic()">
+    <span class="music-dot"></span>
+    <span class="music-title">🎵 Hey Mister - Jowell & Randy, Falo</span>
+    <span class="music-action" id="music-action-text">▶ Sonar</span>
+  </button>
+
   <script>
-    // 1. CONTADOR REGRESIVO AL 26/12/2026 A LAS 22:30 (HORA PARAGUAY -03:00)
+    // 1. CONTADOR REGRESIVO AL 26/12/2026 22:30 HS
     const fechaFiesta = new Date("2026-12-26T22:30:00-03:00").getTime();
 
     function actualizarContador() {
@@ -648,7 +786,7 @@
 
       if (diferencia <= 0) {
         document.getElementById("countdown").innerHTML =
-          '<div style="grid-column: span 4; background: rgba(255,0,60,0.2); border: 1px solid #ff003c; border-radius: 12px; padding: 12px; font-weight: 800; letter-spacing: 1px;">🔥 ¡HOY ES PARTY UNLOCK 3.0! 🔥</div>';
+          '<div style="grid-column: span 4; background: rgba(255,0,60,0.2); border: 1px solid #ff003c; border-radius: 12px; padding: 12px; font-weight: 800;">🔥 ¡HOY ES PARTY UNLOCK 3.0! 🔥</div>';
         return;
       }
 
@@ -666,18 +804,107 @@
     actualizarContador();
     setInterval(actualizarContador, 1000);
 
-    // 2. BOTÓN DE SUGERIR CANCIONES POR WHATSAPP
-    const NUMERO_WHATSAPP = "595992566864";
+    // 2. MÚSICA DE FONDO ("HEY MISTER")
+    const audio = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-toggle");
+    const musicAction = document.getElementById("music-action-text");
+    let audioIniciado = false;
 
-    function sugerirCancion() {
-      const cancion = document.getElementById("song-name").value.trim();
-      const mensaje = cancion !== ""
-        ? `Hola! Quiero sugerir esta canción para el PARTY UNLOCK 3.0: ${cancion}`
-        : `Hola! Quiero sugerir una canción para el PARTY UNLOCK 3.0: `;
+    // Si subes el MP3 completo sin recortar, cambia este 0 por el segundo donde empieza la parte viral (ej: 45)
+    const SEGUNDO_INICIO = 0;
 
-      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank");
+    function actualizarEstadoMusica(reproduciendo) {
+      if (reproduciendo) {
+        musicBtn.classList.add("playing");
+        musicAction.textContent = "⏸ Pausar";
+      } else {
+        musicBtn.classList.remove("playing");
+        musicAction.textContent = "▶ Sonar";
+      }
     }
+
+    function iniciarMusicaEnPrimerToque(e) {
+      if (e.target.closest("#music-toggle")) return;
+      if (audioIniciado) return;
+
+      if (SEGUNDO_INICIO > 0 && audio.currentTime < SEGUNDO_INICIO) {
+        audio.currentTime = SEGUNDO_INICIO;
+      }
+      audio.volume = 0.75;
+      audio.play().then(() => {
+        audioIniciado = true;
+        actualizarEstadoMusica(true);
+        document.removeEventListener("click", iniciarMusicaEnPrimerToque);
+        document.removeEventListener("touchstart", iniciarMusicaEnPrimerToque);
+      }).catch(() => {});
+    }
+
+    document.addEventListener("click", iniciarMusicaEnPrimerToque);
+    document.addEventListener("touchstart", iniciarMusicaEnPrimerToque);
+
+    function toggleMusic() {
+      audioIniciado = true;
+      document.removeEventListener("click", iniciarMusicaEnPrimerToque);
+      document.removeEventListener("touchstart", iniciarMusicaEnPrimerToque);
+
+      if (audio.paused) {
+        if (SEGUNDO_INICIO > 0 && audio.currentTime < SEGUNDO_INICIO) {
+          audio.currentTime = SEGUNDO_INICIO;
+        }
+        audio.volume = 0.75;
+        audio.play().then(() => actualizarEstadoMusica(true));
+      } else {
+        audio.pause();
+        actualizarEstadoMusica(false);
+      }
+    }
+
+    // 3. SUGERENCIAS ANÓNIMAS DIRECTO A TU CORREO
+    const TU_CORREO = "manuugonza111@gmail.com";
+
+    const form = document.getElementById("anon-song-form");
+    const statusBox = document.getElementById("song-status");
+    const btnSend = document.getElementById("btn-send-song");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cancion = document.getElementById("song-name").value.trim();
+      if (!cancion) return;
+
+      btnSend.disabled = true;
+      btnSend.textContent = "Enviando anónimamente...";
+      statusBox.className = "status-msg";
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${TU_CORREO}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            Cancion_Sugerida: cancion,
+            Evento: "PARTY UNLOCK 3.0",
+            _subject: "🎵 Nueva canción anónima para PARTY UNLOCK 3.0",
+            _captcha: "false"
+          })
+        });
+
+        if (res.ok) {
+          form.reset();
+          statusBox.textContent = "✅ ¡Listo! Tu canción se envió de forma anónima al DJ.";
+          statusBox.classList.add("status-ok");
+        } else {
+          throw new Error("Error en envío");
+        }
+      } catch (err) {
+        statusBox.textContent = "❌ No se pudo enviar ahora. Revisa tu conexión e intenta de nuevo.";
+        statusBox.classList.add("status-err");
+      } finally {
+        btnSend.disabled = false;
+        btnSend.textContent = "🎶 Enviar sugerencia anónima";
+      }
+    });
   </script>
 
 </body>
