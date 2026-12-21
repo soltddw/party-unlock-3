@@ -566,9 +566,9 @@
 </head>
 <body>
 
-  <!-- AUDIO OCULTO DE FONDO (Sin controles visibles) -->
+  <!-- AUDIO OCULTO DE FONDO -->
   <audio id="bg-music" autoplay loop preload="auto" playsinline style="display: none;">
-    <source src="hey-mister.mp3" type="audio/mpeg">
+    <source src="hey-mister.mp3.mpeg" type="audio/mpeg">
   </audio>
 
   <div class="bg-grid"></div>
@@ -742,7 +742,7 @@
 
     // 2. MÚSICA INVISIBLE DE FONDO
     const audio = document.getElementById("bg-music");
-    const SEGUNDO_INICIO = 0; // Cambia este 0 si quieres que arranque desde otro segundo del MP3
+    const SEGUNDO_INICIO = 0;
     let audioIniciado = false;
 
     function intentarReproducir() {
@@ -765,7 +765,6 @@
       }
     }
 
-    // Intenta sonar automáticamente al abrir y, si el celular lo bloquea, arranca al primer toque en cualquier parte
     window.addEventListener("DOMContentLoaded", intentarReproducir);
     window.addEventListener("load", intentarReproducir);
     document.addEventListener("click", intentarReproducir);
